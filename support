@@ -1,0 +1,64 @@
+# support.py
+"""
+Support functions for Team Task Tracker (calander.py)
+This file provides helper utilities to view and manage saved tasks from the CSV file.
+"""
+
+import csv
+import os
+
+CSV_FILE = "team_tasks.csv"
+
+def list_all_tasks():
+    """Print all saved tasks from the CSV file."""
+    if not os.path.isfile(CSV_FILE):
+        print("No tasks found yet.")
+        return
+
+    print("\n==== Team Task Summary ====\n")
+    with open(CSV_FILE, mode='r', newline='', encoding='utf-8') as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            print(f"📅 {row['Date']} | 👤 {row['Person']} | 📝 {row['Task']}")
+    print("\n============================\n")
+
+def delete_all_tasks():
+    """Delete the task CSV file."""
+    if os.path.isfile(CSV_FILE):
+        os.remove(CSV_FILE)
+        print("✅ All tasks deleted successfully.")
+    else:
+        print("⚠️ No task file found to delete.")
+
+def export_to_txt(filename="exported_tasks.txt"):
+    """Export all tasks into a .txt file."""
+    if not os.path.isfile(CSV_FILE):
+        print("⚠️ No tasks to export.")
+        return
+
+    with open(CSV_FILE, mode='r', newline='', encoding='utf-8') as f:
+        reader = csv.DictReader(f)
+        with open(filename, "w", encoding='utf-8') as out:
+            for row in reader:
+                out.write(f"{row['Date']} - {row['Person']} - {row['Task']}\n")
+
+    print(f"✅ Tasks exported to {filename}")
+
+# Run directly from terminal (for testing)
+if __name__ == "__main__":
+    print("Support.py loaded successfully!")
+    print("Options:")
+    print("1. List all tasks")
+    print("2. Delete all tasks")
+    print("3. Export tasks to TXT")
+
+    choice = input("\nEnter your choice (1/2/3): ").strip()
+
+    if choice == "1":
+        list_all_tasks()
+    elif choice == "2":
+        delete_all_tasks()
+    elif choice == "3":
+        export_to_txt()
+    else:
+        print("❌ Invalid choice.")
